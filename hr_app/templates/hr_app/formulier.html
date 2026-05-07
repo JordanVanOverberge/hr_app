@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>HR Bonus Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .container { max-width: 500px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+        .result { background-color: #e9f7ef; padding: 15px; margin-top: 20px; border-radius: 5px; }
+        input[type="number"], input[type="submit"] { width: 90%; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>HR Bonus Calculator</h2>
+    <p>Vul de gegevens in om de bonus en het jaarloon te berekenen.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <label for="salaris">Maandsalaris (€):</label>
+        <input type="number" step="0.01" name="salaris" id="salaris" required>
+
+        <label for="dienstjaren">Aantal Dienstjaren:</label>
+        <input type="number" name="dienstjaren" id="dienstjaren" required>
+
+        <input type="submit" value="Berekenen">
+    </form>
+
+    {% if berekend %}
+    <div class="result">
+        <h3>Resultaten:</h3>
+        <p><strong>Input Salaris:</strong> €{{ salaris }}</p>
+        <p><strong>Input Dienstjaren:</strong> {{ jaren }} jaar</p>
+        <hr>
+        <p><strong>Berekende Bonus:</strong> €{{ bonus }}</p>
+        <p><strong>Totaal Jaarloon:</strong> €{{ totaal }}</p>
+        <p><em>(Deze gegevens zijn succesvol opgeslagen in de SQLite database)</em></p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
